@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards — SawalMaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body class="flashcards-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SawalMaker</span>
+    </a>
+    <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back to Dashboard</a>
+  </nav>
+
+  <main class="flashcards-main">
+
+    <!-- DECK HEADER -->
+    <div class="deck-header">
+      <h1 id="deck-title-display">Loading deck...</h1>
+      <div class="deck-meta">
+        <span id="deck-card-count">0 cards</span>
+        <span class="meta-dot">•</span>
+        <span id="deck-learned-count">0 learned</span>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <span class="progress-label" id="progress-label">Card 1 of 10</span>
+    </div>
+
+    <!-- FLASHCARD AREA -->
+    <div class="card-area">
+      <!-- The actual flip card -->
+      <div class="flashcard-wrapper" id="flashcard-wrapper">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-front">
+            <div class="card-tag">Question</div>
+            <p class="card-text" id="card-question">Loading...</p>
+            <div class="flip-hint">Click card to see answer ↩</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="card-tag answer-tag">Answer</div>
+            <p class="card-text" id="card-answer">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learned badge overlay (shows briefly) -->
+      <div class="learned-badge hidden" id="learned-badge">
+        ✅ Marked as Learned!
+      </div>
+    </div>
+
+    <!-- CARD CONTROLS -->
+    <div class="card-controls">
+      <button class="btn btn-ghost btn-icon" id="btn-prev" title="Previous">
+        ← Prev
+      </button>
+      <div class="center-controls">
+        <button class="btn btn-learned" id="btn-mark-learned">
+          <span id="learned-btn-text">☆ Mark Learned</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="btn-next" title="Next">
+        Next →
+      </button>
+    </div>
+
+    <!-- CARD DOTS NAVIGATION -->
+    <div class="card-dots-container" id="card-dots"></div>
+
+    <!-- COMPLETION STATE (hidden until all cards done) -->
+    <div class="completion-card hidden" id="completion-card">
+      <div class="completion-icon">🎉</div>
+      <h2>Deck Complete!</h2>
+      <p id="completion-text">You've gone through all the cards.</p>
+      <div class="completion-actions">
+        <button class="btn btn-primary" id="btn-restart">🔄 Restart Deck</button>
+        <a href="dashboard.html" class="btn btn-ghost">Go to Dashboard</a>
+      </div>
+    </div>
+
+    <!-- QUIZ PROMPT (show after flashcards) -->
+    <div class="quiz-prompt-banner" id="quiz-prompt">
+      <span>Ready to test yourself?</span>
+      <a class="btn btn-secondary btn-sm" id="quiz-prompt-link" href="#">Take the Quiz →</a>
+    </div>
+
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="flashcards.js"></script>
+</body>
+</html>

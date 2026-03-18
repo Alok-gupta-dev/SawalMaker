@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — SawalMaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body class="quiz-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SawalMaker</span>
+    </a>
+    <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back</a>
+  </nav>
+
+  <main class="quiz-main">
+
+    <!-- QUIZ HEADER -->
+    <div class="quiz-header">
+      <h1 id="quiz-title-display">Quiz</h1>
+      <div class="quiz-meta">
+        <span id="quiz-question-count">0 questions</span>
+      </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill quiz-fill" id="quiz-progress-bar"></div>
+      </div>
+      <span class="progress-label" id="quiz-progress-label">Question 1 of 10</span>
+    </div>
+
+    <!-- QUESTION AREA -->
+    <div class="question-area" id="question-area">
+      <div class="question-card card">
+        <div class="question-number" id="question-number">Q1</div>
+        <p class="question-text" id="question-text">Loading question...</p>
+        <div class="options-grid" id="options-grid">
+          <!-- Options injected by JS -->
+        </div>
+        <div class="feedback-msg hidden" id="feedback-msg"></div>
+      </div>
+
+      <!-- Next Button -->
+      <div class="quiz-nav">
+        <button class="btn btn-primary hidden" id="btn-next-question">
+          Next Question →
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN (hidden initially) -->
+    <div class="results-screen hidden" id="results-screen">
+      <div class="results-card card">
+        <div class="results-emoji" id="results-emoji">🎯</div>
+        <h2>Quiz Complete!</h2>
+        <div class="score-display">
+          <span class="score-num" id="final-score">0</span>
+          <span class="score-denom" id="final-total">/10</span>
+        </div>
+        <p class="score-label" id="score-label">Great job!</p>
+        <div class="score-ring-container">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"/>
+          </svg>
+          <div class="ring-percent" id="ring-percent">0%</div>
+        </div>
+
+        <!-- Review section -->
+        <div class="review-section">
+          <h3>📋 Review Your Answers</h3>
+          <div id="review-list"></div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-retake">🔄 Retake Quiz</button>
+          <a href="dashboard.html" class="btn btn-ghost">Go to Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

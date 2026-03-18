@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SawalMaker — Study Smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body class="landing-page">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SawalMaker</span>
+    </div>
+    <a href="dashboard.html" class="btn btn-nav">Launch App</a>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-bg-blob blob-1"></div>
+    <div class="hero-bg-blob blob-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ AI-Powered Study Tool</div>
+      <h1 class="hero-title">
+        Turn Videos & Notes<br />
+        into <span class="highlight">Flashcards</span> &<br />
+        <span class="highlight secondary">Quizzes</span>
+      </h1>
+      <p class="hero-subtitle">
+        Paste a YouTube link or your notes. SawalMaker instantly creates
+        smart flashcards and quizzes so you can study faster and retain more.
+      </p>
+      <div class="hero-cta">
+        <a href="dashboard.html" class="btn btn-primary btn-large">
+          Start Studying Free
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#features" class="btn btn-ghost btn-large">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10x</span><span class="stat-label">Faster Learning</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free & Local</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Decks & Quizzes</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Floating card preview -->
+      <div class="preview-card card-back-preview">
+        <div class="preview-label">Answer</div>
+        <p>The force of attraction between objects with mass, keeping planets in orbit and objects on Earth.</p>
+      </div>
+      <div class="preview-card card-front-preview">
+        <div class="preview-label">Question</div>
+        <p>What is gravity and how does it work?</p>
+        <div class="preview-flip-hint">Tap to flip ↩</div>
+      </div>
+      <div class="preview-quiz-card">
+        <p class="quiz-q">What is Newton's 2nd Law?</p>
+        <div class="quiz-options-preview">
+          <div class="quiz-opt correct">✓ F = ma</div>
+          <div class="quiz-opt">E = mc²</div>
+          <div class="quiz-opt">v = u + at</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <div class="section-tag">How It Works</div>
+      <h2>3 Simple Steps to Master Any Topic</h2>
+      <p>No signup. No server. Everything stays on your device.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>1. Add Your Content</h3>
+        <p>Paste a YouTube video link or type/paste your study notes into the dashboard.</p>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-icon">⚡</div>
+        <h3>2. Generate in 1 Click</h3>
+        <p>SawalMaker uses AI to extract key concepts and build flashcard decks and quiz questions automatically.</p>
+        <div class="feature-badge">Most Popular</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>3. Study & Track Progress</h3>
+        <p>Flip cards, take quizzes, mark learned items, and track your score — all saved locally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODES SECTION ===== -->
+  <section class="modes-section">
+    <div class="section-header">
+      <div class="section-tag">Study Modes</div>
+      <h2>Two Powerful Ways to Learn</h2>
+    </div>
+    <div class="modes-grid">
+      <div class="mode-card mode-flash">
+        <div class="mode-icon">🃏</div>
+        <h3>Flashcard Mode</h3>
+        <ul>
+          <li>✅ Beautiful flip animation</li>
+          <li>✅ Mark cards as learned</li>
+          <li>✅ Navigate at your pace</li>
+          <li>✅ Progress auto-saved</li>
+        </ul>
+        <a href="dashboard.html" class="btn btn-outline">Try Flashcards</a>
+      </div>
+      <div class="mode-card mode-quiz">
+        <div class="mode-icon">📝</div>
+        <h3>Quiz Mode</h3>
+        <ul>
+          <li>✅ Multiple choice questions</li>
+          <li>✅ Real-time progress bar</li>
+          <li>✅ Final score + review</li>
+          <li>✅ Retake anytime</li>
+        </ul>
+        <a href="dashboard.html" class="btn btn-outline">Try Quiz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SawalMaker</span>
+    </div>
+    <p>Built for students. Runs 100% in your browser. No data leaves your device.</p>
+    <p class="footer-copy">© 2025 SawalMaker — Study Smarter, Not Harder</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

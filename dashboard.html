@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SawalMaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
+</head>
+<body class="dashboard-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SawalMaker</span>
+    </a>
+    <!-- API Key manage button — hamesha visible -->
+    <button class="btn btn-ghost btn-sm" id="btn-show-api-setup" id="nav-api-btn">
+      🔑 <span id="nav-key-label">Setup Key</span>
+    </button>
+  </nav>
+
+  <main class="dashboard-main">
+
+    <div class="dashboard-header">
+      <h1>Your Study Dashboard</h1>
+      <p>YouTube link ya notes paste karo — AI instantly flashcards & quiz banayega!</p>
+    </div>
+
+    <!-- API KEY CARD -->
+    <section class="api-key-card card hidden" id="api-key-card">
+      <div class="api-key-header">
+        <h3>API Key Settings</h3>
+        <button class="btn btn-ghost btn-sm" id="btn-close-api">✕ Close</button>
+      </div>
+      <p class="api-key-desc">
+        Your key is saved only on this device (LocalStorage) — never sent to any server or GitHub. Completely private and secure.
+      </p>
+      <label class="input-label">Paste your Groq API Key</label>
+      <div class="api-key-input-row">
+        <input
+          type="password"
+          id="gemini-api-key-input"
+          class="input-field"
+          placeholder="gsk_xxxxxxxxxxxxxxxxxxxx"
+        />
+        <button class="btn btn-primary" id="btn-save-api-key">Save Key</button>
+      </div>
+      <div class="api-key-footer">
+        <button class="btn btn-danger btn-sm" id="btn-delete-api-key">Delete Saved Key</button>
+        <a href="https://console.groq.com" target="_blank" class="api-key-link">
+          Get free key → console.groq.com ↗
+        </a>
+      </div>
+      <div class="key-status" id="key-status"></div>
+    </section>
+
+    <!-- INPUT SECTION -->
+    <section class="input-section card">
+      <div class="input-tabs">
+        <button class="tab-btn active" data-tab="youtube">🎬 YouTube Link</button>
+        <button class="tab-btn" data-tab="notes">📝 Notes / Text</button>
+      </div>
+
+      <!-- YouTube Tab -->
+      <div class="tab-content active" id="tab-youtube">
+        <label class="input-label">Paste YouTube Video URL</label>
+        <div class="input-row">
+          <input
+            type="url"
+            id="youtube-url"
+            class="input-field"
+            placeholder="https://www.youtube.com/watch?v=..."
+          />
+        </div>
+        <p class="input-hint">
+          💡 Best results ke liye: YouTube pe "Show Transcript" → copy karo → Notes tab mein paste karo!
+        </p>
+      </div>
+
+      <!-- Notes Tab -->
+      <div class="tab-content" id="tab-notes">
+        <label class="input-label">Paste Your Notes or Study Material</label>
+        <textarea
+          id="notes-input"
+          class="textarea-field"
+          rows="8"
+          placeholder="Apne lecture notes, textbook content, ya YouTube transcript yahan paste karo...
+
+Example:
+Newton's Laws of Motion:
+1. First Law: An object at rest stays at rest unless acted upon by force.
+2. Second Law: F = ma
+3. Third Law: For every action there is an equal and opposite reaction."
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span> characters</div>
+      </div>
+
+      <!-- Deck Title -->
+      <div class="deck-title-row">
+        <label class="input-label">Deck Title (optional)</label>
+        <input
+          type="text"
+          id="deck-title"
+          class="input-field"
+          placeholder="e.g., Modern Periodic Table, Newton's Laws..."
+        />
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="btn-generate-flashcards">
+          <span>🃏</span> Generate Flashcards
+        </button>
+        <button class="btn btn-secondary" id="btn-generate-quiz">
+          <span>📝</span> Generate Quiz
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-indicator hidden" id="loading">
+        <div class="spinner"></div>
+        <p id="loading-text">Generating...</p>
+      </div>
+    </section>
+
+    <!-- SAVED DECKS -->
+    <section class="saved-section">
+      <div class="section-title-row">
+        <h2>📚 Your Study Decks</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-clear-all">Clear All</button>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🎓</div>
+        <h3>No decks yet!</h3>
+        <p>YouTube link ya notes paste karo upar — pehla deck banao!</p>
+      </div>
+      <div class="decks-grid" id="decks-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- DELETE MODAL -->
+  <div class="modal-overlay hidden" id="delete-modal">
+    <div class="modal-card">
+      <h3>Delete this deck?</h3>
+      <p>Yeh deck aur uski quiz permanently delete ho jaayegi.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
